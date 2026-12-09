@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kilian Glon — Portfolio</title>
+<meta name="description" content="Portfolio de Kilian Glon, étudiant en Bachelor Science & Systèmes Numériques à CCCLX, à la recherche d’une alternance en IT.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch(e) {}
+  if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'var(--text)', paper:'var(--paper)', card:'var(--card)', line:'var(--line)', mute:'var(--mute)', steel:'#1F4E79', signal:'#F2B705', dark:'#12202E' },
+  fontFamily: { display:['Archivo','Arial Narrow','sans-serif'], body:['Public Sans','system-ui','sans-serif'] }
+}}}
+</script>
+<style>
+  :root { --paper:#EEF2F5; --card:#FFFFFF; --line:#D3DCE4; --mute:#4F6275; --text:#12202E; --tagbg:#F7F9FB; --bar:rgba(238,242,245,.9); color-scheme:light; }
+  [data-theme="dark"] { --paper:#0B1520; --card:#14222F; --line:#263B4E; --mute:#9FB2C4; --text:#E8EEF4; --tagbg:#1A2B3B; --bar:rgba(11,21,32,.9); color-scheme:dark; }
+  body { font-family:'Public Sans',system-ui,sans-serif; padding-top:env(safe-area-inset-top,0px); }
+  h1,h2,h3,.display { font-family:'Archivo','Arial Narrow',sans-serif; font-stretch:112%; }
+  html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+  section[id] { scroll-margin-top:5rem; }
+  .led { box-shadow:0 0 0 4px rgba(242,183,5,.25); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 8px rgba(242,183,5,0); } }
+  @media (prefers-reduced-motion:reduce){ .led{animation:none;} html{scroll-behavior:auto;} }
+  a:focus-visible,button:focus-visible{ outline:3px solid #F2B705; outline-offset:2px; }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:.15rem .7rem; font-size:.8rem; color:var(--mute); background:var(--tagbg); }
+  .ctl { border:1px solid var(--line); border-radius:999px; padding:.35rem .8rem; font-size:.85rem; font-weight:600; background:var(--card); color:var(--text); cursor:pointer; }
+  .ctl:hover { border-color:var(--mute); }
+  .btn { display:inline-block; border-radius:999px; padding:.75rem 1.5rem; font-weight:600; }
+  .btn-main { background:#F2B705; color:#12202E; } .btn-main:hover { filter:brightness(.95); }
+  .btn-ghost { border:1px solid var(--line); color:var(--text); } .btn-ghost:hover { border-color:var(--mute); }
+  .qr { background:#fff; padding:8px; border-radius:12px; width:152px; height:152px; display:flex; align-items:center; justify-content:center; }
+  .qr img, .qr canvas { max-width:100%; height:auto; }
+</style>
+</head>
+<body class="bg-paper text-ink antialiased">
+
+<header class="sticky top-0 z-20 backdrop-blur border-b border-line" style="background:var(--bar)">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <a href="#top" class="display font-extrabold text-lg tracking-tight">KILIAN GLON</a>
+    <nav class="hidden md:flex gap-6 text-sm font-medium text-mute" aria-label="Navigation principale">
+      <a class="hover:text-ink" href="#impact" data-i="n1">Valeur ajoutée</a>
+      <a class="hover:text-ink" href="#skills" data-i="n2">Compétences</a>
+      <a class="hover:text-ink" href="#projects" data-i="n3">Projets</a>
+      <a class="hover:text-ink" href="#parcours" data-i="n4">Parcours</a>
+      <a class="hover:text-ink" href="#contact" data-i="n5">Me contacter</a>
+    </nav>
+    <div class="flex gap-2">
+      <button id="langBtn" class="ctl" type="button" aria-label="Switch to English">EN</button>
+      <button id="themeBtn" class="ctl" type="button" aria-label="Activer le mode sombre">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="max-w-5xl mx-auto px-4">
+
+  <!-- Hero -->
+  <section class="py-16 sm:py-24">
+    <p class="inline-flex items-center gap-3 text-sm text-mute border border-line rounded-full px-4 py-1.5 bg-card">
+      <span class="led inline-block w-2.5 h-2.5 rounded-full bg-signal" aria-hidden="true"></span>
+      <span data-i="pill">Disponible en alternance · IT</span>
+    </p>
+    <h1 class="mt-6 text-5xl sm:text-7xl font-black leading-[0.98] tracking-tight">Kilian Glon<br><span class="block mt-3 text-3xl sm:text-4xl font-extrabold leading-tight" style="color:var(--mute)" data-i="tag">À la recherche d’une alternance en tant que technicien IT.</span></h1>
+    <p class="mt-6 text-lg sm:text-xl text-mute max-w-2xl leading-relaxed" data-i="heroP">Étudiant en <strong class="text-ink">Bachelor Science &amp; Systèmes Numériques</strong> à CCCLX (Villejuif). Je me forme à l’administration systèmes et réseaux, à la cybersécurité, au cloud, à la gestion des données et au développement web, et je cherche une alternance en IT : 3 jours en entreprise, 2 jours de cours.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#contact" class="btn btn-main" data-i="b1">Discuter d’une opportunité</a>
+      <a href="CV_Kilian_Glon.pdf" download class="btn btn-ghost" data-i="b2">Télécharger mon CV</a>
+      <a href="https://www.linkedin.com/in/kilian-glon-14420a388/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- Valeur ajoutée -->
+  <section id="impact" class="py-10">
+    <h2 class="text-3xl sm:text-4xl font-black" data-i="h1">Pourquoi me recruter ?</h2>
+    <p class="mt-4 text-mute max-w-3xl leading-relaxed" data-i="whyP">Un profil de terrain qui se tourne vers l’IT. J’ai déjà une alternance de technicien maintenance en PME, une mission à la RATP, une licence en alternance et trois projets informatiques. Habitué aux procédures de sécurité et à la gestion d’incidents, je suis certifié Microsoft Azure Fundamentals.</p>
+
+    <div class="mt-8 grid sm:grid-cols-3 gap-4">
+      <div class="bg-card border border-line rounded-2xl p-6"><p class="display text-3xl font-black">AZ-900</p><p class="mt-1 text-sm text-mute" data-i="st1">Azure Fundamentals</p></div>
+      <div class="bg-card border border-line rounded-2xl p-6"><p class="display text-3xl font-black">B2</p><p class="mt-1 text-sm text-mute" data-i="st2">Niveau d’anglais</p></div>
+      <div class="bg-card border border-line rounded-2xl p-6"><p class="display text-3xl font-black">6</p><p class="mt-1 text-sm text-mute" data-i="st3">projets et expériences</p></div>
+    </div>
+
+    <div class="mt-4 grid md:grid-cols-3 gap-4">
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold" data-i="at">Atouts</h3>
+        <ul class="mt-3 text-sm text-mute space-y-1.5 list-disc pl-5">
+          <li data-i="at1">Diagnostic et résolution de pannes</li>
+          <li data-i="at2">Respect des procédures et de la sécurité</li>
+          <li data-i="at3">Gestion d’incidents et de crise</li>
+          <li data-i="at4">Autonomie et rigueur méthodologique</li>
+        </ul>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold" data-i="lgT">Langues</h3>
+        <ul class="mt-3 text-sm text-mute space-y-1.5 list-disc pl-5">
+          <li data-i="lg1">Français</li>
+          <li data-i="lg2">Anglais : B2</li>
+          <li data-i="lg3">Allemand : A1</li>
+        </ul>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold" data-i="inT">Centres d’intérêt</h3>
+        <ul class="mt-3 text-sm text-mute space-y-1.5 list-disc pl-5">
+          <li data-i="in1">Technologie et intelligence artificielle</li>
+          <li data-i="in2">Robotique et IA embarquée</li>
+          <li data-i="in3">Sport</li>
+          <li data-i="in4">Écologie</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compétences -->
+  <section id="skills" class="py-10">
+    <h2 class="text-3xl sm:text-4xl font-black" data-i="h2">Mes compétences</h2>
+    <div class="mt-6 grid sm:grid-cols-2 gap-4">
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold" data-i="k1T">Systèmes et réseaux</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="k1P">Administration systèmes et réseaux, étudiée au Bachelor. Diagnostic et dépannage hérités de la maintenance industrielle.</p>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold" data-i="k2T">Cloud et cybersécurité</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="k2P">Microsoft Azure, certifié AZ-900. Bonnes pratiques de cybersécurité.</p>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold" data-i="k3T">Données</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="k3P">SQL, Excel et Power BI : collecte, nettoyage, modélisation et tableaux de bord.</p>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold" data-i="k4T">Web, IA et projets</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="k4P">Développement web, IA générative, gestion de projets IT et communication technique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets & expériences -->
+  <section id="projects" class="py-10">
+    <h2 class="text-3xl sm:text-4xl font-black" data-i="h3">Expériences et projets</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-4">
+
+      <article class="bg-card border border-line rounded-2xl p-6">
+        <p class="text-sm text-mute" data-i="x1d">Intérim · janv. – avr. 2025</p>
+        <h3 class="mt-1 text-xl font-extrabold" data-i="x1t">Agent de maintenance de cartes électroniques et TCT</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="x1p">RATP, Paris. Diagnostic de dysfonctionnements sur cartes électroniques et équipements techniques, résolution d’incidents dans le respect strict des procédures, documentation rigoureuse des interventions.</p>
+      </article>
+
+      <article class="bg-card border border-line rounded-2xl p-6">
+        <p class="text-sm text-mute" data-i="x2d">Alternance · 2023 – 2024</p>
+        <h3 class="mt-1 text-xl font-extrabold" data-i="x2t">Technicien maintenance</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="x2p">Lebrun, Beaune-la-Rolande (PME, 40 salariés). Diagnostic et résolution de pannes sur des systèmes de production.</p>
+      </article>
+
+      <article class="bg-card border border-line rounded-2xl p-6">
+        <p class="text-sm text-mute" data-i="pj">Projet</p>
+        <h3 class="mt-1 text-xl font-extrabold" data-i="pr1T">Site e-commerce</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="pr1P">Création d’un site marchand complet : arborescence, interface, gestion des produits et tunnel d’achat. Le site couvre tout le parcours d’achat, de la navigation au paiement.</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="tag" data-i="pr1a">Conception web</span><span class="tag" data-i="pr1b">Gestion produits</span></div>
+      </article>
+
+      <article class="bg-card border border-line rounded-2xl p-6">
+        <p class="text-sm text-mute" data-i="pj">Projet</p>
+        <h3 class="mt-1 text-xl font-extrabold" data-i="pr2T">Site institutionnel Qualiopi</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="pr2P">Développement d’un site répondant aux exigences documentaires de la certification Qualiopi, avec des outils d’IA générative pour produire et structurer le contenu. Livré dans les délais, conforme aux critères.</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="tag" data-i="pr2a">Développement web</span><span class="tag" data-i="pr2b">IA générative</span></div>
+      </article>
+
+      <article class="bg-card border border-line rounded-2xl p-6">
+        <p class="text-sm text-mute" data-i="pj">Projet</p>
+        <h3 class="mt-1 text-xl font-extrabold" data-i="pr3T">Tableaux de bord Power BI</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="pr3P">Analyse de données commerciales dispersées dans des fichiers Excel : collecte, nettoyage et modélisation, puis construction de tableaux de bord pour suivre l’activité.</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Excel</span><span class="tag">Power BI</span></div>
+      </article>
+
+      <article class="bg-card border border-line rounded-2xl p-6">
+        <p class="text-sm text-mute" data-i="x3d">Stage BTS · janv. 2022</p>
+        <h3 class="mt-1 text-xl font-extrabold" data-i="x3t">Maintenance de systèmes de production</h3>
+        <p class="mt-2 text-sm text-mute leading-relaxed" data-i="x3p">Sidésup, Engenville (PME, 32 salariés). Travail en équipe sur le diagnostic et la résolution de pannes.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Parcours -->
+  <section id="parcours" class="py-10">
+    <h2 class="text-3xl sm:text-4xl font-black" data-i="h4">Parcours académique</h2>
+    <ol class="mt-6 space-y-4">
+      <li class="bg-card border border-line rounded-2xl p-6 flex gap-5">
+        <span class="display text-3xl font-black text-signal" aria-hidden="true">1</span>
+        <div><p class="text-sm text-mute" data-i="s1d">Depuis 2025</p><h3 class="text-xl font-extrabold">Bachelor Science &amp; Systèmes Numériques</h3><p class="text-sm text-mute mt-1" data-i="s1p">CCCLX, Villejuif. Administration systèmes et réseaux, cybersécurité, IA générative, cloud computing, gestion des données, développement web, gestion de projets IT.</p></div>
+      </li>
+      <li class="bg-card border border-line rounded-2xl p-6 flex gap-5">
+        <span class="display text-3xl font-black text-signal" aria-hidden="true">2</span>
+        <div><p class="text-sm text-mute" data-i="s2d">2024 · alternance</p><h3 class="text-xl font-extrabold" data-i="s2t">Licence Maintenance des systèmes de production</h3><p class="text-sm text-mute mt-1" data-i="s2p">Lycée Jean de la Taille, Pithiviers. Diagnostic avancé, amélioration continue, gestion de projets techniques, encadrement d’équipes.</p></div>
+      </li>
+      <li class="bg-card border border-line rounded-2xl p-6 flex gap-5">
+        <span class="display text-3xl font-black text-signal" aria-hidden="true">3</span>
+        <div><p class="text-sm text-mute">2022</p><h3 class="text-xl font-extrabold" data-i="s3t">BTS Maintenance des systèmes de production</h3><p class="text-sm text-mute mt-1" data-i="s3p">Lycée Jean de la Taille, Pithiviers. Maintenance corrective et préventive, sûreté de fonctionnement, suivi documentaire.</p></div>
+      </li>
+      <li class="bg-card border border-line rounded-2xl p-6 flex gap-5">
+        <span class="display text-3xl font-black text-signal" aria-hidden="true">4</span>
+        <div><p class="text-sm text-mute">2020</p><h3 class="text-xl font-extrabold" data-i="s4t">Baccalauréat STI2D</h3><p class="text-sm text-mute mt-1">Lycée Duhamel du Monceau, Pithiviers.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Certification -->
+  <section class="py-10">
+    <h2 class="text-3xl sm:text-4xl font-black" data-i="h5">Certifications</h2>
+    <div class="mt-6 bg-signal text-dark rounded-2xl p-7">
+      <h3 class="text-2xl font-black">Microsoft Certified: Azure Fundamentals (AZ-900)</h3>
+      <p class="mt-2 text-sm" data-i="certP">Certification cloud Microsoft : concepts cloud, services Azure, sécurité et conformité.</p>
+    </div>
+    <p class="mt-3 text-sm text-mute" data-i="certQ">Aussi : certification électrique et PSC1 (prévention et secours civiques niveau 1).</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-10 pb-16">
+    <h2 class="text-3xl sm:text-4xl font-black" data-i="h6">Contactez-moi</h2>
+    <p class="mt-3 text-mute max-w-2xl" data-i="ctP">Je cherche une entreprise pour m’accueillir pendant mon Bachelor : 3 jours en entreprise, 2 jours de cours. Parlons de ce que je peux apporter à votre équipe.</p>
+    <div class="mt-6 grid md:grid-cols-3 gap-4">
+      <div class="md:col-span-1 bg-card border border-line rounded-2xl p-6 space-y-3">
+        <a class="block font-semibold break-all underline" href="mailto:kilian.glon@gmail.com">kilian.glon@gmail.com</a>
+        <a class="block text-mute" href="tel:+33762889325">07 62 88 93 25</a>
+        <a class="block text-mute underline" href="https://www.linkedin.com/in/kilian-glon-14420a388/" target="_blank" rel="noopener">LinkedIn</a>
+        <p class="text-sm text-mute">Boynes (45)</p>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6 flex flex-col items-center text-center" id="cvCard">
+        <div class="qr" id="qrCv" role="img" aria-label="QR code du CV"></div>
+        <h3 class="mt-3 font-extrabold" data-i="qrCvT">Mon CV</h3>
+        <a class="text-sm text-mute underline" href="CV_Kilian_Glon.pdf" download data-i="qrCvA">Scanner ou télécharger</a>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6 flex flex-col items-center text-center">
+        <div class="qr" id="qrIn" role="img" aria-label="QR code LinkedIn"></div>
+        <h3 class="mt-3 font-extrabold" data-i="qrInT">Mon LinkedIn</h3>
+        <a class="text-sm text-mute underline" href="https://www.linkedin.com/in/kilian-glon-14420a388/" target="_blank" rel="noopener" data-i="qrInA">Scanner ou ouvrir</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line"><div class="max-w-5xl mx-auto px-4 py-6 text-sm text-mute">© 2026 Kilian Glon</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var EN = {
+  n1:`Added value`, n2:`Skills`, n3:`Projects`, n4:`Background`, n5:`Contact`,
+  pill:`Available for work-study · IT`, tag:`Looking for a work-study position as an IT technician.`,
+  heroP:`Student in the <strong class="text-ink">Bachelor Science &amp; Systèmes Numériques</strong> (Science &amp; Digital Systems) at CCCLX, Villejuif. I’m training in systems and network administration, cybersecurity, cloud, data management and web development, and I’m looking for an IT work-study position: 3 days at the company, 2 days of classes.`,
+  b1:`Discuss an opportunity`, b2:`Download my CV`,
+  h1:`Why hire me?`,
+  whyP:`A hands-on profile moving into IT. I already have a maintenance technician work-study role in an SME, an assignment at RATP, a bachelor-level degree earned through work-study and three IT projects. Used to safety procedures and incident management, I’m Microsoft Azure Fundamentals certified.`,
+  st1:`Azure Fundamentals`, st2:`English level`, st3:`projects and work experiences`,
+  at:`Strengths`, at1:`Fault diagnosis and resolution`, at2:`Compliance with procedures and safety`, at3:`Incident and crisis management`, at4:`Autonomy and methodical rigor`,
+  lgT:`Languages`, lg1:`French`, lg2:`English: B2`, lg3:`German: A1`,
+  inT:`Interests`, in1:`Technology and artificial intelligence`, in2:`Robotics and embedded AI`, in3:`Sport`, in4:`Ecology`,
+  h2:`My skills`,
+  k1T:`Systems and networks`, k1P:`Systems and network administration, studied in the Bachelor. Diagnostic and troubleshooting skills inherited from industrial maintenance.`,
+  k2T:`Cloud and cybersecurity`, k2P:`Microsoft Azure, AZ-900 certified. Cybersecurity best practices.`,
+  k3T:`Data`, k3P:`SQL, Excel and Power BI: collection, cleaning, modeling and dashboards.`,
+  k4T:`Web, AI and projects`, k4P:`Web development, generative AI, IT project management and technical communication.`,
+  h3:`Experience and projects`,
+  x1d:`Temp assignment · Jan. – Apr. 2025`, x1t:`Electronic board and TCT maintenance technician`,
+  x1p:`RATP, Paris. Diagnosing malfunctions on electronic boards and technical equipment, resolving incidents in strict compliance with procedures, thorough documentation of interventions.`,
+  x2d:`Work-study · 2023 – 2024`, x2t:`Maintenance technician`,
+  x2p:`Lebrun, Beaune-la-Rolande (SME, 40 employees). Fault diagnosis and resolution on production systems.`,
+  pj:`Project`,
+  pr1T:`E-commerce website`, pr1P:`Building a complete online store: site structure, interface, product management and checkout flow. The site covers the whole purchase journey, from browsing to payment.`, pr1a:`Web design`, pr1b:`Product management`,
+  pr2T:`Qualiopi institutional website`, pr2P:`Developed a website meeting the documentation requirements of the Qualiopi certification, using generative AI tools to produce and structure the content. Delivered on time and compliant with the criteria.`, pr2a:`Web development`, pr2b:`Generative AI`,
+  pr3T:`Power BI dashboards`, pr3P:`Analysis of sales data scattered across Excel files: collection, cleaning and modeling, then building dashboards to monitor activity.`,
+  x3d:`BTS internship · Jan. 2022`, x3t:`Production systems maintenance`,
+  x3p:`Sidésup, Engenville (SME, 32 employees). Teamwork on fault diagnosis and resolution.`,
+  h4:`Education`,
+  s1d:`Since 2025`, s1p:`CCCLX, Villejuif. Systems and network administration, cybersecurity, generative AI, cloud computing, data management, web development, IT project management.`,
+  s2d:`2024 · work-study`, s2t:`Bachelor’s degree in Production Systems Maintenance (Licence)`,
+  s2p:`Lycée Jean de la Taille, Pithiviers. Advanced diagnostics, continuous improvement, technical project management, team supervision.`,
+  s3t:`BTS in Production Systems Maintenance`, s3p:`Lycée Jean de la Taille, Pithiviers. Corrective and preventive maintenance, reliability, documentation tracking.`,
+  s4t:`STI2D Baccalaureate (technology and engineering)`,
+  h5:`Certifications`, certP:`Microsoft cloud certification: cloud concepts, Azure services, security and compliance.`,
+  certQ:`Also: electrical certification and PSC1 (first aid).`,
+  h6:`Get in touch`,
+  ctP:`I’m looking for a company to host me during my Bachelor: 3 days at the company, 2 days of classes. Let’s talk about what I can bring to your team.`,
+  qrCvT:`My CV`, qrCvA:`Scan or download`, qrInT:`My LinkedIn`, qrInA:`Scan or open`
+};
+var TITLES = { fr:'Kilian Glon — Portfolio', en:'Kilian Glon — Portfolio (IT work-study)' };
+var nodes = document.querySelectorAll('[data-i]');
+nodes.forEach(function(n){ n.dataset.fr = n.innerHTML; });
+
+function setLang(l){
+  document.documentElement.lang = l;
+  nodes.forEach(function(n){
+    var k = n.dataset.i;
+    n.innerHTML = (l === 'en' && EN[k] !== undefined) ? EN[k] : n.dataset.fr;
+  });
+  document.title = TITLES[l];
+  var b = document.getElementById('langBtn');
+  b.textContent = l === 'en' ? 'FR' : 'EN';
+  b.setAttribute('aria-label', l === 'en' ? 'Passer en français' : 'Switch to English');
+  setThemeLabel();
+  try { localStorage.setItem('lang', l); } catch(e) {}
+}
+function setThemeLabel(){
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  var en = document.documentElement.lang === 'en';
+  var t = document.getElementById('themeBtn');
+  t.textContent = dark ? '☀️' : '🌙';
+  t.setAttribute('aria-label', dark ? (en ? 'Switch to light mode' : 'Activer le mode clair') : (en ? 'Switch to dark mode' : 'Activer le mode sombre'));
+}
+document.getElementById('langBtn').addEventListener('click', function(){ setLang(document.documentElement.lang === 'en' ? 'fr' : 'en'); });
+document.getElementById('themeBtn').addEventListener('click', function(){
+  var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch(e) {}
+  setThemeLabel();
+});
+var saved = null;
+try { saved = localStorage.getItem('lang'); } catch(e) {}
+setLang(saved === 'en' ? 'en' : 'fr');
+
+/* QR codes : générés dans le navigateur, le lien du CV suit l'adresse du site */
+(function(){
+  function qr(id, text){
+    var el = document.getElementById(id);
+    if (!el || typeof QRCode === 'undefined') { if (el) el.parentNode.style.display = 'none'; return; }
+    new QRCode(el, { text: text, width: 136, height: 136, colorDark: '#12202E', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
+  }
+  qr('qrIn', 'https://www.linkedin.com/in/kilian-glon-14420a388/');
+  if (/^https?:/.test(location.protocol)) { qr('qrCv', new URL('CV_Kilian_Glon.pdf', location.href).href); }
+  else { document.getElementById('cvCard').style.display = 'none'; }
+})();
+</script>
+</body>
+</html>
